@@ -1,12 +1,11 @@
-#--------- MINI PROJECT (Library Management using Dictionary) ---------#
+#--------- MINI PROJECT (Library Management with Fine System) ---------#
 
-# Main dictionary
 books = {}
 
-#---- Add Book Function ----#
+#---- Add Book ----#
 def add_books():
     name = input("\nEnter book name: ")
-    
+
     if name in books:
         print(name, "already exists")
     else:
@@ -14,50 +13,61 @@ def add_books():
         print(name, "added successfully")
 
 
-#---- Show Books Function ----#
+#---- Show Books ----#
 def show_books():
     if len(books) == 0:
         print("No books available")
     else:
         print("\nLibrary Books:")
         for name, status in books.items():
-            print(name, "-", status)
+            print(name, "->", status)
 
 
-#---- Issue Book Function ----#
+#---- Issue Book ----#
 def issue_book():
     if len(books) == 0:
         print("No books available")
         return
-    
+
     show_books()
     name = input("\nEnter book name to issue: ")
-    
+
     if name in books:
         if books[name] == "Available":
             books[name] = "Issued"
             print(name, "has been issued")
         else:
-            print(name, "is already issued")
+            print(name, "already issued")
     else:
         print(name, "not found")
 
 
-#---- Return Book Function ----#
+#---- Return Book with Fine ----#
 def return_book():
     name = input("\nEnter book name to return: ")
-    
+
     if name in books:
         if books[name] == "Issued":
+            days = int(input("How many days did you keep the book? "))
+
+            fine = 0
+            if days > 7:
+                fine = (days - 7) * 5
+
             books[name] = "Available"
             print(name, "returned successfully")
+
+            if fine > 0:
+                print("Fine to pay: Rs.", fine)
+            else:
+                print("No fine")
         else:
             print(name, "was not issued")
     else:
         print(name, "does not belong to library")
 
 
-#---- Main Menu Function ----#
+#---- Main Menu ----#
 def library():
     while True:
         print("\n----- MENU -----")
@@ -83,5 +93,4 @@ def library():
         else:
             print("Invalid choice")
 
-# Calling function
 library()
